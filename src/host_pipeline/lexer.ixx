@@ -64,6 +64,14 @@ public:
 					break;
 				}
 			}
+			else if (current_symbol_type & MASK_VARIABLE) {
+				tokens.emplace_back(i, TypeOfToken::Variable, current_symbol_value_it);
+				break;
+			}
+			else if (current_symbol_type & MASK_EQUAL) {
+				tokens.emplace_back(i, TypeOfToken::EqualSign, current_symbol_value_it);
+				break;
+			}
 			else if (current_symbol_type & MASK_NUMBER) {
 				std::expected<Token, ErrorType> number = tokenize_number();
 				if (!number.has_value()) {

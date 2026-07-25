@@ -25,13 +25,17 @@ public:
 	}
 
 	[[nodiscard]] std::vector<IRInstruction> generate() {
+		IRInstruction target_ret;
+		bool is_equation = false;
+
 		for (; i < ast.node_types.size(); ++i) {
 			switch (ast.node_types[i]) {
 			case NodeType::Addition:
 			case NodeType::Subtraction:
 			case NodeType::Multiplication:
 			case NodeType::Division:
-			case NodeType::Power: {
+			case NodeType::Power: 
+			case NodeType::Equality: {
 				IRInstruction left_child = ir_instructions[operands_pool[ast.child_start[i]].value()];
 				IRInstruction right_child = ir_instructions[operands_pool[ast.child_start[i] + 1].value()];
 				binary_op_IR_generate(left_child, right_child);
@@ -57,19 +61,34 @@ public:
 				ir_instructions.emplace_back(numbered_payload, OpCode::ldc, IRInstructionType::f64, i, -1, 0, 0);
 				continue;
 			}
+			case NodeType::Variable:
+				ir_instructions.emplace_back(std::monostate{}, OpCode::ldv, IRInstructionType::f64, i, -1, 0, 0);
+				target_ret = ir_instructions.back();
+				ir_instructions.emplace_back(
+					std::monostate{},
+					OpCode::RET,
+					target_ret.type,
+					-1,
+					target_ret.ssa_index,
+					1,
+					0
+				);
+				is_equation = true;
 			}
 		}
 
-		IRInstruction target_ret = ir_instructions.back();
-		ir_instructions.emplace_back(
-			std::monostate{},
-			OpCode::RET,
-			target_ret.type,
-			-1,
-			target_ret.ssa_index,
-			1,
-			0
-		);
+		if (!is_equation) {
+			target_ret = ir_instructions.back();
+			ir_instructions.emplace_back(
+				std::monostate{},
+				OpCode::RET,
+				target_ret.type,
+				-1,
+				target_ret.ssa_index,
+				1,
+				0
+			);
+		}
 
 		return ir_instructions;
 	}

@@ -24,6 +24,7 @@ export {
 	enum class TypeOfToken {
 		Default,
 		Number,
+		Variable,
 		Plus,
 		Minus,
 		MultiplicationSign,
@@ -33,6 +34,7 @@ export {
 		CloseParenthesis,
 		PowerSign,
 		PercentSign,
+		EqualSign,
 		EndOfFile
 	};
 	struct Token {
@@ -73,13 +75,15 @@ export {
 
 	enum class NodeType {
 		Number,
+		Variable,
 		Addition,
 		Subtraction,
 		Multiplication,
 		Division,
 		Negation,
 		Power,
-		Percent
+		Percent,
+		Equality
 	};
 
 	class AbstractSyntaxTree_SoA {
@@ -121,6 +125,8 @@ export {
 			switch (token_type) {
 			case TypeOfToken::Number:
 				return NodeType::Number;
+			case TypeOfToken::Variable:
+				return NodeType::Variable;
 			case TypeOfToken::Plus:
 				return NodeType::Addition;
 			case TypeOfToken::Minus:
@@ -135,6 +141,8 @@ export {
 				return NodeType::Power;
 			case TypeOfToken::PercentSign:
 				return NodeType::Percent;
+			case TypeOfToken::EqualSign:
+				return NodeType::Equality;
 			}
 		}
 	};
@@ -143,6 +151,7 @@ export {
 
 	enum class OpCode {
 		ldc,
+		ldv,
 		add,
 		sub,
 		mul,
@@ -150,6 +159,7 @@ export {
 		pow,
 		pct,
 		neg,
+		eq,
 		itofp,
 		fpext,
 		RET
