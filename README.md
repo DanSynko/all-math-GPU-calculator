@@ -156,7 +156,7 @@ Enter any mathematical expression or command:
 ### Goals
 - General Math: variables, equalities, approximate equalities, functions, square roots, logarithms, moduli, inequalities, not equal sign.
 - Trigonometry: degrees, π, sine, cosine, tangent, cotangent, arcsine, arccosine, arctangent, atan2, arccotangent, secant.
-- Calculus: limits, →, ℯ, natural logarithm, derivative(and ′, ″), Partial derivative, ∫, integral, double- and triple integral, contour integral, summation sign, product sign, infinity, Nabla, Gradient, δ.
+- Calculus: limits, right arrow("approaches", →), Euler's number, natural logarithm, derivative(and ′, ″), Partial derivative, integral, double- and triple integral, contour integral, summation sign, product sign, infinity, Nabla, Gradient, detla(δ).
 - Complex numbers: complex variable "z", imaginary unit "i", complex variable "w", imaginary unit "j", real part, imaginary part, complex conjugate(z-bar), argumant.
 
 ### WIP
