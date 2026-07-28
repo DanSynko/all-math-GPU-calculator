@@ -154,10 +154,10 @@ Enter any mathematical expression or command:
 1. General math: plus, minus, multiplication, division, power, percent.
 
 ### Goals
-General Math: variables, equalities, approximate equalities, functions, square roots, logarithms, modules, inequalities, not equal sign.
-Trigonometry: degrees, π, sinus, cosinus, tangens, cotangens, arcsinus, arccosinus, arctangens, atan2, arccotangens, sec.
-Calculus: limits, →, ℯ, natural logarithm, derivative(and ′, ″), Partial derivative, ∫, integral, double- and triple integral, conture-integral, Sum Sign, Product Sign, infinity, Nabla, Gradient, δ.
-Complex numbers: 𝑧, 𝑖, 𝑤, 𝑗, ℛℯ, ℐ𝓂, z̄, arg.
+- General Math: variables, equalities, approximate equalities, functions, square roots, logarithms, moduli, inequalities, not equal sign.
+- Trigonometry: degrees, π, sine, cosine, tangent, cotangent, arcsine, arccosine, arctangent, atan2, arccotangent, secant.
+- Calculus: limits, →, ℯ, natural logarithm, derivative(and ′, ″), Partial derivative, ∫, integral, double- and triple integral, contour integral, summation sign, product sign, infinity, Nabla, Gradient, δ.
+- Complex numbers: complex variable "z", imaginary unit "i", complex variable "w", imaginary unit "j", real part, imaginary part, complex conjugate(z-bar), argumant.
 
 ### WIP
 Variables and equal implement.
